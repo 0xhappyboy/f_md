@@ -1,9 +1,9 @@
 //! Document rendering logic.
 use crate::core::block::*;
-use crate::core::document::FDocument;
+use crate::core::document::FMd;
 use crate::core::inline::FInline;
 /// Serializes a complete document to Markdown text.
-pub(crate) fn render_document(doc: &FDocument) -> crate::FMdResult<String> {
+pub(crate) fn render_document(doc: &FMd) -> crate::FMdResult<String> {
     let mut out = String::new();
     // Front matter.
     if let Some(raw) = &doc.metadata.raw {

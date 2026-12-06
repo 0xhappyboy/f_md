@@ -4,7 +4,7 @@ use super::metadata::FMetadata;
 use serde::{Deserialize, Serialize};
 /// Root of the Markdown document data model.
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
-pub struct FDocument {
+pub struct FMd {
     /// Ordered list of top-level blocks.
     pub blocks: Vec<FBlock>,
     /// Front matter metadata.
@@ -14,10 +14,10 @@ pub struct FDocument {
     /// Whether the document has been modified since it was loaded.
     pub dirty: bool,
 }
-impl FDocument {
+impl FMd {
     /// Creates an empty in-memory document.
     pub fn new_empty() -> Self {
-        FDocument::default()
+        FMd::default()
     }
     /// Loads a Markdown document from a file on disk.
     pub fn with_path<P: AsRef<std::path::Path>>(path: P) -> crate::FMdResult<Self> {

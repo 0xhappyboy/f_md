@@ -1,12 +1,12 @@
 //! Document parsing logic.
 use crate::core::block::*;
-use crate::core::document::FDocument;
+use crate::core::document::FMd;
 use crate::core::inline::{FCode, FInline, FLink, FText};
 use crate::core::metadata::FMetadata;
 use crate::lexer::*;
 /// Parses a complete Markdown document from source text.
-pub(crate) fn parse_document(src: &str) -> crate::FMdResult<FDocument> {
-    let mut doc = FDocument::default();
+pub(crate) fn parse_document(src: &str) -> crate::FMdResult<FMd> {
+    let mut doc = FMd::default();
     doc.source = Some(src.to_string());
     let lines = split_lines(src);
     let mut cursor = 0usize;
