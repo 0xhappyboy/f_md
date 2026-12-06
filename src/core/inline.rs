@@ -1,5 +1,6 @@
 //! Inline structures for text content.
-#[derive(Debug, Clone)]
+use serde::{Deserialize, Serialize};
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum FInline {
     /// Plain or styled text run.
     Text(FText),
@@ -11,7 +12,7 @@ pub enum FInline {
     HardBreak,
 }
 /// A run of text with uniform formatting.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FText {
     /// Text content.
     pub text: String,
@@ -25,7 +26,7 @@ pub struct FText {
     pub raw: Option<String>,
 }
 /// A link or image.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FLink {
     /// Display text (or alt text for images).
     pub text: String,
@@ -39,7 +40,7 @@ pub struct FLink {
     pub raw: Option<String>,
 }
 /// An inline code span.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FCode {
     /// Code content.
     pub text: String,

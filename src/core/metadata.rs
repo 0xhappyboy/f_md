@@ -1,7 +1,8 @@
 //! Front matter metadata.
+use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 /// Document metadata parsed from front matter.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FMetadata {
     /// Key-value pairs from YAML front matter.
     pub values: HashMap<String, String>,

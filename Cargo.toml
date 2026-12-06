@@ -10,3 +10,4 @@ readme = "README.md"
 repository = "https://github.com/0xhappyboy/f_md"
 
 [dependencies]
+serde = { version = "1.0", features = ["derive"] }

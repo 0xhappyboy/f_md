@@ -1,7 +1,8 @@
 //! Block-level structures for Markdown documents.
 use super::inline::FInline;
+use serde::{Deserialize, Serialize};
 /// A block-level element in the document.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum FBlock {
     /// Heading (# ~ ######).
     Heading(FHeading),
@@ -21,7 +22,7 @@ pub enum FBlock {
     Html(FHtmlBlock),
 }
 /// Heading with level 1-6.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FHeading {
     /// Heading level (1-6).
     pub level: u8,
@@ -31,7 +32,7 @@ pub struct FHeading {
     pub raw: Option<String>,
 }
 /// Paragraph.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FParagraph {
     /// Inline content.
     pub inlines: Vec<FInline>,
@@ -39,7 +40,7 @@ pub struct FParagraph {
     pub raw: Option<String>,
 }
 /// Fenced code block.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FCodeBlock {
     /// Language identifier (e.g. "rust").
     pub language: Option<String>,
@@ -49,7 +50,7 @@ pub struct FCodeBlock {
     pub raw: Option<String>,
 }
 /// Blockquote containing nested blocks.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FQuote {
     /// Nested blocks inside the quote.
     pub blocks: Vec<FBlock>,
@@ -57,7 +58,7 @@ pub struct FQuote {
     pub raw: Option<String>,
 }
 /// A single list item.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FListItem {
     /// Inline content of the item.
     pub inlines: Vec<FInline>,
@@ -69,7 +70,7 @@ pub struct FListItem {
     pub raw: Option<String>,
 }
 /// List (ordered or unordered).
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FList {
     /// Ordered (1.) or unordered (-, *, +).
     pub ordered: bool,
@@ -81,7 +82,7 @@ pub struct FList {
     pub raw: Option<String>,
 }
 /// Table cell.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FTableCell {
     /// Inline content.
     pub inlines: Vec<FInline>,
@@ -89,13 +90,13 @@ pub struct FTableCell {
     pub align: Option<String>,
 }
 /// Table row.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FTableRow {
     /// Cells in the row.
     pub cells: Vec<FTableCell>,
 }
 /// GFM table.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FTable {
     /// Header row.
     pub header: FTableRow,
@@ -107,7 +108,7 @@ pub struct FTable {
     pub raw: Option<String>,
 }
 /// Raw HTML block.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FHtmlBlock {
     /// HTML content.
     pub html: String,

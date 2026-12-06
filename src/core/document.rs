@@ -1,8 +1,9 @@
 //! Root document structure.
 use super::block::FBlock;
 use super::metadata::FMetadata;
+use serde::{Deserialize, Serialize};
 /// Root of the Markdown document data model.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FDocument {
     /// Ordered list of top-level blocks.
     pub blocks: Vec<FBlock>,
