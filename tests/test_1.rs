@@ -166,7 +166,7 @@ mod tests {
     /// Writes a comprehensive Markdown demo covering all features.
     #[test]
     fn write_demo_md() {
-        let mut doc = FDocument::new_empty();
+        let mut doc = FMd::new_empty();
         doc.metadata = make_metadata();
         // Section 1: Headings.
         doc.blocks.push(make_heading(1, "f_md Demo Document"));
@@ -199,7 +199,7 @@ mod tests {
         doc.blocks.push(make_heading(2, "Code Block"));
         doc.blocks.push(make_code_block(
             "rust",
-            "fn main() {\n    println!(\"Hello, f_md!\");\n    let doc = FDocument::with_str(\"# Hi\").unwrap();\n    println!(\"{}\", doc.plain_text());\n}\n",
+            "fn main() {\n    println!(\"Hello, f_md!\");\n    let doc = FMd::with_str(\"# Hi\").unwrap();\n    println!(\"{}\", doc.plain_text());\n}\n",
         ));
         // Section 4: Lists.
         doc.blocks.push(make_heading(2, "Lists"));
@@ -266,7 +266,7 @@ mod tests {
     /// Reads the demo Markdown and prints its contents.
     #[test]
     fn read_demo_md() {
-        let doc = FDocument::with_path(demo_path()).expect("failed to read demo.md");
+        let doc = FMd::with_path(demo_path()).expect("failed to read demo.md");
         println!("=== Document Info ===");
         println!("Block Count: {}", doc.block_count());
         println!();
